@@ -1,0 +1,20 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel and Node (not used by this static site, kept as a safeguard)
+.vercel/
+node_modules/
+
+# Environment and secrets: never commit these
+.env
+.env.*
+
+# Logs, backups and working files
+*.log
+*.bak
+*.bak*.html
+*.tmp
+screenshots/
