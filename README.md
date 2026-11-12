@@ -15,10 +15,7 @@ Static HTML site: no framework, no build step, no environment variables.
 - Output directory: *(leave empty, the repository root)*
 - `vercel.json` turns on clean URLs (`/cardtag` instead of `/cardtag/index.html`).
 
-## Before going live
-Replace every `https://YOUR-DOMAIN.com` with your real domain. It appears in the
-`<head>` of all four `index.html` files (canonical URL, `og:url`, `og:image`,
-`twitter:image`) and in the structured data on the home page. Search the
-project for `YOUR-DOMAIN` to find them all.
+## Live site
+https://mayne-imadojiemu-portfolio.vercel.app/
 
 Fonts load from Google Fonts. The resume buttons export the shared Google Doc as a PDF.
