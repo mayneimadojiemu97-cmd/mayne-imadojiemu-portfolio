@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mayne-imadojiemu-portfolio.vercel.app/sitemap.xml
