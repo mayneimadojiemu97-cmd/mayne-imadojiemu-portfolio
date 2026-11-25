@@ -844,6 +844,22 @@ html,body{background-color:#FBFAF6}
 .top::before{background:rgba(251,250,246,.9)}
 #work::after,#skills::after,#contact::after{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:rgba(236,236,231,.62);z-index:-1;pointer-events:none}
 #work,#skills,#contact{position:relative}
+
+/* resume viewer */
+#resumeDlg{width:min(900px,94vw);height:min(92vh,1100px);max-width:none;max-height:none;padding:0;border:.5px solid #D6CCBC;border-radius:12px;background:#FFFDF8;box-shadow:0 30px 80px -20px rgba(31,28,25,.45);overflow:hidden}
+#resumeDlg[open]{display:flex;flex-direction:column}
+#resumeDlg::backdrop{background:rgba(31,28,25,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.rd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px 12px 20px;border-bottom:.5px solid #D6CCBC;background:#FFFDF8}
+#rd-title{font-family:var(--f-display);font-size:1.25rem}
+.rd-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn.sm{padding:8px 10px 8px 14px;font-size:.86rem}
+.rd-link{font-size:.84rem;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px}
+.rd-close{width:36px;height:36px;border-radius:50%;border:.5px solid #D6CCBC;background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
+.rd-close:hover{background:#F5F0E6}
+.rd-body{position:relative;flex:1;background:#EDEAE3}
+.rd-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+.rd-wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-soft);font-size:.9rem;margin:0}
+@media (max-width:560px){#resumeDlg{width:100vw;height:100dvh;border-radius:0}.rd-link{display:none}}
 </style>
 </head>
 <body>
@@ -851,7 +867,7 @@ html,body{background-color:#FBFAF6}
   <a class="brand" href="#home" style="text-decoration:none;color:inherit"><span class="mono" aria-hidden="true">MI</span>Mayne Imadojiemu</a>
   <nav class="nav" aria-label="Main">
     <a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-    <a class="res" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/export?format=pdf" target="_blank" rel="noopener">Resume <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span></a>
+    <a class="res" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/view" target="_blank" rel="noopener" data-resume>Resume <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
   </nav>
 </header>
 
@@ -874,7 +890,7 @@ html,body{background-color:#FBFAF6}
       <p class="sub">I bring together product thinking, user understanding and design to turn complex problems into meaningful digital experiences.</p>
       <div class="ctas">
         <a class="btn dark" href="#work">View My Work <span class="ar ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="btn paper dl" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/export?format=pdf" target="_blank" rel="noopener">Download My Resume <span class="ar ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span></a>
+        <a class="btn paper" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/view" target="_blank" rel="noopener" data-resume>View My Resume <span class="ar ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
       </div>
     </div>
 
@@ -1065,8 +1081,8 @@ html,body{background-color:#FBFAF6}
         <h3 style="margin-top:6px">My product management resume</h3>
         <p>Experience at Cardtag and HPI, skills, tools and education.</p>
         <div class="ctas" style="margin-top:16px">
-          <a class="btn dark dl" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/export?format=pdf" target="_blank" rel="noopener">Download My Resume <span class="ar ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span></a>
-          <a class="txtlink" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/view" target="_blank" rel="noopener">View online</a>
+          <a class="btn dark" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/view" target="_blank" rel="noopener" data-resume>View My Resume <span class="ar ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></a>
+          <a class="txtlink" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/export?format=pdf" target="_blank" rel="noopener">Download PDF</a>
         </div>
       </div>
     </div>
@@ -1218,6 +1234,29 @@ html,body{background-color:#FBFAF6}
     if(p&&p.then){p.then(function(){done(true,msg);},function(){var ok=legacy();done(ok,ok?msg:mail);});}else{var ok=legacy();done(ok,ok?msg:mail);}}
   b.addEventListener('click',function(){copy('Email address copied');});
   m.addEventListener('click',function(){copy('Opening Gmail. Address copied too.');});
+})();</script>
+
+<dialog id="resumeDlg" aria-labelledby="rd-title">
+  <div class="rd-head">
+    <span id="rd-title">Mayne Imadojiemu · Resume</span>
+    <div class="rd-actions">
+      <a class="btn dark sm" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/export?format=pdf" target="_blank" rel="noopener">Download PDF <span class="ar ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></span></a>
+      <a class="rd-link" href="https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/view" target="_blank" rel="noopener">Open in new tab <span class="ic sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <button type="button" class="rd-close" id="rd-close" aria-label="Close resume">×</button>
+    </div>
+  </div>
+  <div class="rd-body"><iframe id="rd-frame" title="Mayne Imadojiemu's resume" loading="lazy"></iframe><p class="rd-wait">Loading resume…</p></div>
+</dialog>
+<script>(function(){
+  var d=document.getElementById('resumeDlg'),f=document.getElementById('rd-frame'),SRC='https://docs.google.com/document/d/1t2y8yjnkU7JogBiUdJxUwnflfC6LaWzXQw1f6Cu2cfE/preview';
+  if(!d||typeof d.showModal!=='function')return;
+  document.querySelectorAll('a[data-resume]').forEach(function(a){a.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+    if(!f.getAttribute('src'))f.setAttribute('src',SRC);d.showModal();document.body.style.overflow='hidden';});});
+  function close(){d.close();}
+  document.getElementById('rd-close').addEventListener('click',close);
+  d.addEventListener('click',function(e){if(e.target===d)close();});
+  d.addEventListener('close',function(){document.body.style.overflow='';});
 })();</script>
 </body>
 </html>
